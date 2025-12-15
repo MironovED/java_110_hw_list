@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
 
@@ -8,7 +9,8 @@ public class ToDoList {
             "Добавить дело",
             "Показать дела",
             "Удалить дело по номеру",
-            "Удалить дело по названию"
+            "Удалить дело по названию",
+            "Удалить по ключевому слову"
     };
     private List<String> toDoList = new ArrayList<>();
 
@@ -41,6 +43,9 @@ public class ToDoList {
                     break;
                 case 4:
                     removeByName(scanner);
+                    break;
+                case 5:
+                    removeByKeyword(scanner);
                     break;
             }
         }
@@ -84,4 +89,19 @@ public class ToDoList {
             }
         }
     }
+
+    private void removeByKeyword(Scanner scanner) {
+        System.out.print("Введите ключевое слово для удаления: ");
+        String removeByKeyword = scanner.nextLine();
+        Iterator<String> iterator = toDoList.iterator();
+        while (iterator.hasNext()) {
+            String item = iterator.next();
+            if (item.contains(removeByKeyword)) {
+                iterator.remove();
+            }
+        }
+        System.out.println("Удалено!");
+        showToDoList();
+    }
 }
+
